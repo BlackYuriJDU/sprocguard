@@ -174,7 +174,8 @@ Copia [el workflow completo](examples/workflows/sprocguard.yml) en la carpeta
 ```
 
 `db/cases` tiene un archivo por procedure con su nombre (`usp_PlaceOrder.json` es
-`dbo.usp_PlaceOrder`), en el mismo formato que `sprocguard capture --cases`. Los procedures que
+`dbo.usp_PlaceOrder`; en PostgreSQL un nombre sin esquema se usa tal cual y se busca en el
+`search_path`), en el mismo formato que `sprocguard capture --cases`. Los procedures que
 todavía no existen en la rama base se omiten. Tus scripts deben crear siempre los mismos datos
 de prueba, porque los dos lados se comparan sobre los datos que construyen.
 

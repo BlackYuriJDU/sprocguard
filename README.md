@@ -265,7 +265,8 @@ jobs:
 ```
 
 `db/cases` holds one file per procedure, named after it (`usp_PlaceOrder.json` is
-`dbo.usp_PlaceOrder`, `sales.usp_Refund.json` is `sales.usp_Refund`), in the same format as
+`dbo.usp_PlaceOrder`, `sales.usp_Refund.json` is `sales.usp_Refund`; on PostgreSQL a bare name
+stays as it is and is found through the `search_path`), in the same format as
 `sprocguard capture --cases`. Procedures that do not exist on the base branch yet are skipped.
 If the pull request moves or renames the scripts, set `base-setup-scripts` to the paths on the
 base branch. Your scripts must create the same test data every time, because both sides are

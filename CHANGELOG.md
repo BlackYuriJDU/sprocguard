@@ -36,6 +36,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Catalog introspection (procedures, parameters, references, triggers, first result set, sample
   values), the static risk rules and the batch that calls the procedure moved to the database
   backend, phase 2 of PostgreSQL support (#25). No SQL statement changed.
+- `capture-cases` no longer adds `dbo.` to a bare cases file name on PostgreSQL, which has no `dbo`
+  schema: `usp_X.json` is `usp_X` there and is found through the `search_path` (#43). SQL Server
+  is unchanged (`dbo.usp_X`), and `sales.usp_X.json` is `sales.usp_X` on both engines.
 
 ## [0.4.0] - 2026-12-09
 
