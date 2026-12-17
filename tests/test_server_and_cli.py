@@ -244,3 +244,14 @@ def test_mcp_generate_tsqlt_refuses_postgresql(tmp_path, db, monkeypatch):
     server = build_server(str(config_file))
     with pytest.raises(Exception, match="only available for SQL Server"):
         asyncio.run(server.call_tool("generate_tsqlt_tests", {"procedure": "usp_X"}))
+
+
+def test_environment_can_switch_the_engine(tmp_path, monkeypatch):
+    path = _config_with_engine(tmp_path, "")
+    monkeypatch.setenv("SPROCGUARD_ENGINE", "postgres")
+    monkeypatch.setenv("SPROCGUARD_SERVER", "localhost")
+    monkeypatch.setenv("SPROCGUARD_PORT", "5432")
+    connection = load_config(path).connection
+    assert connection.engine == "postgresql"
+    assert connection.odbc is None
+    assert connection.port == 5432
