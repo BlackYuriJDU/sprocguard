@@ -7,6 +7,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- The suggested case count understands PL/pgSQL: on PostgreSQL it counts `IF`, `ELSIF`, `CASE`,
+  loops (once each, on `LOOP`, so `WHILE`/`FOR`/`FOREACH ... LOOP` are covered), `RAISE EXCEPTION`
+  and `EXCEPTION WHEN`, ignores `END IF`/`END LOOP`/`END CASE`, and strips the text with the
+  PostgreSQL rules so keywords in dollar-quoted strings and comments do not count (#45). Each
+  backend has a `branch_pattern`; the SQL Server count is unchanged.
 - Optional `[connection].engine` setting (default `"sqlserver"`, so existing configuration files
   keep working). `"postgresql"` is recognized and refused with a clear message until PostgreSQL
   support lands in 0.5.0 (#25).
