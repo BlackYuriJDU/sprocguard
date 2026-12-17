@@ -27,6 +27,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   `examples/postgres/regression.sql` and a sample `examples/postgres/sprocguard.postgres.toml`.
 - The integration workflow runs the PostgreSQL demo against a real PostgreSQL 17: capture,
   verify, check that nothing was committed, then catch the refactor.
+- `sprocguard tsqlt` and the MCP tool `generate_tsqlt_tests` stop early on PostgreSQL with a clear
+  message (tSQLt is a SQL Server framework; use `sprocguard verify` there) instead of generating
+  T-SQL for a PostgreSQL routine (#44).
 
 ### Changed
 - `[connection].port` is now optional and defaults to the engine's port (1433 or 5432).

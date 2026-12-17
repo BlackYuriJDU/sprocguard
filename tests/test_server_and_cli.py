@@ -229,3 +229,18 @@ def test_mcp_capture_cases_captures_folder_and_respects_skip_missing(tmp_path, d
     skipped_results = {r["procedure"]: r for r in skipped_call.structured_content["result"]}
     assert skipped_results["dbo.usp_NotCreatedYet"]["status"] == "skipped"
     assert skipped_results["dbo.usp_PlaceOrder"]["status"] == "captured"
+
+
+def test_mcp_generate_tsqlt_refuses_postgresql(tmp_path, db, monkeypatch):
+    from sprocguard.backends import POSTGRES
+
+    config_file = tmp_path / "sprocguard.toml"
+    config_file.write_text(
+        '[connection]\nodbc = "fake"\n[safety]\nallowed_databases = ["DemoShop"]\n',
+        encoding="utf-8",
+    )
+    db.backend = POSTGRES
+    monkeypatch.setattr(service, "connect", lambda cfg: db)
+    server = build_server(str(config_file))
+    with pytest.raises(Exception, match="only available for SQL Server"):
+        asyncio.run(server.call_tool("generate_tsqlt_tests", {"procedure": "usp_X"}))
